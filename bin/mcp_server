@@ -1,0 +1,30 @@
+#!/usr/bin/env ruby
+
+require 'bundler/setup'
+require_relative '../lib/mcp_server'
+require_relative '../lib/database'
+
+# Check if database exists
+db_path = File.join(__dir__, '..', 'data', 'metrc.db')
+unless File.exist?(db_path)
+  STDERR.puts "❌ Database not found at #{db_path}"
+  STDERR.puts "Run 'bin/import /path/to/metrc_from_printable' first to import documentation."
+  exit 1
+end
+
+STDERR.puts "🌿 Starting METRC MCP Server..."
+STDERR.puts "Database: #{db_path}"
+
+# Test database connection
+begin
+  db = MetrcDatabase.new
+  stats = db.stats
+  STDERR.puts "✓ Database connected: #{stats[:total_sections]} sections, #{stats[:states]} states"
+rescue => e
+  STDERR.puts "❌ Database error: #{e.message}"
+  exit 1
+end
+
+# Start the MCP server
+server = MetrcMcpServer.new
+server.run

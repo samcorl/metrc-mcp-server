@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+
+require_relative '../lib/simple_mcp_server'
+require_relative '../lib/database'
+
+# Check if database exists
+db_path = File.join(__dir__, '..', 'data', 'metrc.db')
+unless File.exist?(db_path)
+  puts "❌ Database not found at #{db_path}"
+  exit 1
+end
+
+puts "🌿 Starting Simple METRC MCP Server on port 3333..."
+
+SimpleMcpServer.run!

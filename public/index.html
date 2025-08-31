@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METRC Documentation AI Assistant</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        h1 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        .download-section {
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin: 0.5rem;
+        }
+        .download-btn:hover {
+            background: #38a169;
+        }
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-left: 4px solid #4299e1;
+            background: #f7fafc;
+            border-radius: 0 8px 8px 0;
+        }
+        .section h2 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        .code {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'SF Mono', Consolas, monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .feature {
+            text-align: center;
+            padding: 1rem;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .stats {
+            text-align: center;
+            background: #edf2f7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .stats strong {
+            color: #2d3748;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🌿</div>
+            <h1>METRC Documentation AI Assistant</h1>
+            <p class="subtitle">Search cannabis compliance documentation across all states with AI</p>
+        </div>
+
+        <div class="stats">
+            <strong>7,282 sections</strong> of documentation across <strong>17 states</strong>
+        </div>
+
+        <div class="download-section">
+            <h2>🚀 One-Click Setup for Claude Desktop</h2>
+            <p>Download and drag this file into Claude Desktop - that's it!</p>
+            <a href="metrc-mcp-connector.dxt" class="download-btn" download>
+                📥 Download METRC Connector
+            </a>
+            <p><small>Works with Claude Desktop Pro/Max plans</small></p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>Full-Text Search</h3>
+                <p>Search across all METRC documentation instantly</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏛️</div>
+                <h3>All States</h3>
+                <p>Documentation for 17 cannabis-legal states</p>
+            </div>
+            <div class="feature-icon">⚡</div>
+                <h3>Real-Time</h3>
+                <p>Get answers immediately in your chat</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🤖 For Claude Desktop Users</h2>
+            <p><strong>Easiest:</strong> Download the connector file above and drag it into Claude Desktop</p>
+            <p><strong>Manual setup:</strong> Add this to your Claude Desktop config:</p>
+            <div class="code">{
+  "mcpServers": {
+    "metrc-docs": {
+      "command": "npx",
+      "args": [
+        "@anthropics/mcp-server-fetch",
+        "https://www.metrc.ai/mcp"
+      ]
+    }
+  }
+}</div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 For Other AI Agents</h2>
+            <p><strong>API Endpoint:</strong> <code>https://www.metrc.ai/mcp</code></p>
+            <p><strong>Protocol:</strong> Model Context Protocol (MCP) over HTTP</p>
+            <p><strong>Tools Available:</strong></p>
+            <ul>
+                <li><code>search_metrc_docs</code> - Search documentation</li>
+                <li><code>get_metrc_endpoint</code> - Find API endpoint docs</li>
+                <li><code>list_states</code> - Get available states</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>💡 Example Prompts</h2>
+            <ul>
+                <li>"What are the package labeling requirements in California?"</li>
+                <li>"How do I report a harvest in Colorado?"</li>
+                <li>"Find the API endpoint for creating lab test results"</li>
+                <li>"What are the plant tracking rules for Massachusetts?"</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔗 For Developers</h2>
+            <p><strong>HTTP Endpoint:</strong> <code>POST https://www.metrc.ai/mcp</code></p>
+            <p><strong>Content-Type:</strong> <code>application/json</code></p>
+            <p><strong>Protocol:</strong> JSON-RPC 2.0 with MCP methods</p>
+            <div class="code">curl -X POST https://www.metrc.ai/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_metrc_docs",
+      "arguments": {"query": "packages"}
+    }
+  }'</div>
+        </div>
+
+        <div class="section">
+            <h2>ℹ️ About</h2>
+            <p>This service provides AI agents with access to comprehensive METRC cannabis compliance documentation. Search across regulations, API endpoints, and compliance requirements for all cannabis-legal states.</p>
+            <p><strong>Coverage:</strong> CA, CO, NV, OR, WA, AK, MA, ME, MI, IL, MD, PA, NJ, NY, CT, VT, MT</p>
+        </div>
+    </div>
+</body>
+</html>

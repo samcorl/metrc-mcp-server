@@ -1,0 +1,24 @@
+# Database
+data/*.db
+data/*.db-*
+
+# Ruby
+.bundle/
+vendor/bundle
+.ruby-version
+
+# Logs
+*.log
+logs/
+
+# Temp files
+tmp/
+.DS_Store
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Documentation source - keep locally but don't commit
+metrc_from_printable/

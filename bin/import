@@ -1,0 +1,30 @@
+#!/usr/bin/env ruby
+
+require_relative '../lib/importers/markdown_importer'
+
+if ARGV.empty?
+  puts "Usage: bin/import /path/to/metrc_from_printable"
+  puts ""
+  puts "This script imports METRC markdown documentation into the SQLite database."
+  puts "Point it to the metrc_from_printable directory containing state subdirectories."
+  exit 1
+end
+
+source_dir = ARGV[0]
+
+unless Dir.exist?(source_dir)
+  puts "❌ Directory not found: #{source_dir}"
+  exit 1
+end
+
+puts "🌿 METRC Documentation Importer"
+puts "Source: #{source_dir}"
+puts "Target: #{File.expand_path('../data/metrc.db', __dir__)}"
+puts ""
+
+# Create data directory if it doesn't exist
+data_dir = File.join(File.dirname(__FILE__), '..', 'data')
+Dir.mkdir(data_dir) unless Dir.exist?(data_dir)
+
+importer = MarkdownImporter.new(source_dir)
+importer.import_all
