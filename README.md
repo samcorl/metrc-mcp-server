@@ -41,7 +41,7 @@ bin/simple_mcp_server
 
 ## States Covered
 
-CA, CO, NV, OR, WA, AK, MA, ME, MI, IL, MD, PA, NJ, NY, CT, VT, MT
+CA, CO, NV, OR, AK, MA, MI, IL, MD, OH, OK, LA, MN, MO, DC, VA, WV
 
 ## Architecture
 

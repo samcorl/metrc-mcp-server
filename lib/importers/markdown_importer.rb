@@ -3,7 +3,7 @@ require 'json'
 
 class MarkdownImporter
   STATES = %w[
-    AK AZ CA CO CT DC DE FL HI IL IN LA MA MD ME MI MN MO MT NV NM NY OH OK OR PA RI UT VA WA WV
+    AK AZ CA CO CT DC DE HI IL LA MA MD MI MN MO MT NV OH OK OR RI UT VA WV
   ]
   
   def initialize(source_dir)
